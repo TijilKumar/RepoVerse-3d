@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rv-accent: #3b82f6;
+  --rv-accent-soft: rgba(59, 130, 246, 0.12);
+  --rv-accent-border: rgba(59, 130, 246, 0.3);
+  --rv-bg: #0b0d12;
+  --rv-surface: #11141c;
+  --rv-surface-2: #161b26;
+  --rv-border: rgba(255, 255, 255, 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--rv-bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Precision Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* Workbench solid surface & modal overlay */
+.rv-workbench {
+  background-color: var(--rv-surface);
+  border-color: var(--rv-border);
+}
+
+.rv-panel {
+  background: rgba(17, 20, 28, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* Shimmer skeleton */
+@keyframes rv-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.rv-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: rv-shimmer 1.6s infinite linear;
+}
+
+/* Animated SVG data flow dashes */
+@keyframes rv-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.rv-edge-flow {
+  stroke-dasharray: 6 8;
+  animation: rv-flow 1.3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-edge-flow {
+    animation: none;
+  }
+  .rv-skeleton {
+    animation: none;
+  }
+}
